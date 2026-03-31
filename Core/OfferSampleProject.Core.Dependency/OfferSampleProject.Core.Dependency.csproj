@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.9" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.3" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.4" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\OfferSampleProject.Core.Common.Extensions\OfferSampleProject.Core.Common.Extensions.csproj" />
+	  <ProjectReference Include="..\OfferSampleProject.Core.Common\OfferSampleProject.Core.Common.csproj" />
+	  <ProjectReference Include="..\OfferSampleProject.Core.Communication\OfferSampleProject.Core.Communication.csproj" />
+	  <ProjectReference Include="..\OfferSampleProject.Core.Security\OfferSampleProject.Core.Security.csproj" />
+	</ItemGroup>
+</Project>

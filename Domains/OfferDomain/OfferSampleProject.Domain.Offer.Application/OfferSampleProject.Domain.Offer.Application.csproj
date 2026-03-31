@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Mapster" Version="7.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\OfferTrigerDomain\OfferSampleProject.Domain.OfferTriger.Libraries\OfferSampleProject.Domain.OfferTriger.Libraries.csproj" />
+    <ProjectReference Include="..\..\OfferTrigerDomain\OfferSampleProject.Domain.OfferTriger.Repositories\OfferSampleProject.Domain.OfferTriger.Repositories.csproj" />
+    <ProjectReference Include="..\..\UsersDomain\OfferSampleProject.Domain.Users.Application\OfferSampleProject.Domain.Users.Application.csproj" />
+    <ProjectReference Include="..\OfferSampleProject.Domain.Offer.Libraries\OfferSampleProject.Domain.Offer.Libraries.csproj" />
+    <ProjectReference Include="..\OfferSampleProject.Domain.Offer.Repositoires\OfferSampleProject.Domain.Offer.Repositories.csproj" />
+  </ItemGroup>
+
+
+</Project>

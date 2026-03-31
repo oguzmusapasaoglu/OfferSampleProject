@@ -1,0 +1,21 @@
+﻿using OfferSampleProject.Core.Common.Helper;
+
+using System.Text.Json.Serialization;
+
+namespace OfferSampleProject.Core.Common.Base;
+
+public class BaseModel
+{
+    public string Id { get; set; }
+    public ActivationStatusEnum ActivationStatus { get; set; }
+}
+public class ExtendBaseModel : BaseModel
+{
+    public DateTime CreatedDate { get; set; }
+    public DateTime? UpdateDate { get; set; }
+}
+public class BaseFilterModel
+{
+    [JsonIgnore]
+    public PaginationRequest paginationRequest { get; set; } = new();
+}

@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Core\OfferSampleProject.Core.Common\OfferSampleProject.Core.Common.csproj" />
+    <ProjectReference Include="..\..\..\Core\OfferSampleProject.Core.Communication\OfferSampleProject.Core.Communication.csproj" />
+    <ProjectReference Include="..\..\..\Core\OfferSampleProject.Core.Logging\OfferSampleProject.Core.Logging.csproj" />
+    <ProjectReference Include="..\..\UsersDomain\OfferSampleProject.Domain.Users.Libraries\OfferSampleProject.Domain.Users.Libraries.csproj" />
+    <ProjectReference Include="..\..\UsersDomain\OfferSampleProject.Domain.Users.Repositories\OfferSampleProject.Domain.Users.Repositories.csproj" />
+  </ItemGroup>
+
+</Project>

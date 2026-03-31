@@ -1,0 +1,122 @@
+services:
+  api:
+    container_name: offer-sample-services
+    build:
+      context: .
+      dockerfile: ./OfferSampleProject.Services/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+
+      # --- Application Mongo ---
+      MongoDbConnections__Core__ConnectionString: mongodb://mongo:27017
+      MongoDbConnections__Core__DatabaseName: offer-sample-core-dev
+
+      # --- Hangfire (same mongo, bilinçli) ---
+      Hangfire__Storage__ConnectionString: mongodb://mongo:27017
+      Hangfire__Storage__DatabaseName: hangfire-dev
+
+      # --- Redis ---
+      Cache__Redis__ConnectionString: redis:6379
+
+      # --- Graylog sink ---
+      Logging__Graylog__Enabled: "true"
+      Logging__Graylog__Host: graylog
+      Logging__Graylog__Port: "12201"
+      Logging__Graylog__Transport: "Udp"
+
+    depends_on:
+      - mongo
+      - redis
+      - graylog
+    networks:
+      - sqs-net
+
+  # ===============================
+  # Application MongoDB
+  # ===============================
+  mongo:
+    image: mongo:7
+    container_name: sqs-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"   # DEV için bilinçli açık
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - sqs-net
+
+  # ===============================
+  # Redis
+  # ===============================
+  redis:
+    image: redis:7
+    container_name: sqs-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"     # DEV için bilinçli açık
+    networks:
+      - sqs-net
+
+  # ===============================
+  # Graylog Mongo (AYRI DB)
+  # ===============================
+  graylog-mongo:
+    image: mongo:7
+    container_name: graylog-mongo
+    restart: unless-stopped
+    volumes:
+      - graylog_mongo:/data/db
+    networks:
+      - sqs-net
+
+  # ===============================
+  # Elasticsearch (Graylog için zorunlu)
+  # ===============================
+  graylog-elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.17.18
+    container_name: graylog-elasticsearch
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    volumes:
+      - graylog_es:/usr/share/elasticsearch/data
+    networks:
+      - sqs-net
+
+  # ===============================
+  # Graylog
+  # ===============================
+  graylog:
+    image: graylog/graylog:5.2
+    container_name: sqs-graylog
+    restart: unless-stopped
+    depends_on:
+      - graylog-mongo
+      - graylog-elasticsearch
+    environment:
+      GRAYLOG_PASSWORD_SECRET: dev-secret-change-later
+      GRAYLOG_ROOT_PASSWORD_SHA2: 8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918
+      GRAYLOG_HTTP_EXTERNAL_URI: http://localhost:9000/
+
+      # 🔴 KRİTİK BAĞLANTILAR
+      GRAYLOG_MONGODB_URI: mongodb://graylog-mongo:27017/graylog
+      GRAYLOG_ELASTICSEARCH_HOSTS: http://graylog-elasticsearch:9200
+
+    ports:
+      - "9000:9000"          # UI
+      - "12201:12201/udp"    # GELF UDP INPUT
+    networks:
+      - sqs-net
+
+volumes:
+  mongo_data:
+  graylog_mongo:
+  graylog_es:
+
+networks:
+  sqs-net:
+    driver: bridge

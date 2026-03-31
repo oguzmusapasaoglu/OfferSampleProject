@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Remove="Keys\**" />
+		<EmbeddedResource Remove="Keys\**" />
+		<None Remove="Keys\**" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.3" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.4" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.16.0" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\OfferSampleProject.Core.Common\OfferSampleProject.Core.Common.csproj" />
+		<ProjectReference Include="..\OfferSampleProject.Core.Dependency.Extensions\OfferSampleProject.Core.Dependency.Extensions.csproj" />
+		<ProjectReference Include="..\OfferSampleProject.Core.Infrastructure.Cache\OfferSampleProject.Core.Infrastructure.Cache.csproj" />
+		<ProjectReference Include="..\OfferSampleProject.Core.Logging\OfferSampleProject.Core.Logging.csproj" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UserSecretsId>dcfdef49-bf63-4f55-9072-44d359461cd9</UserSecretsId>
+		<DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Content Include="Properties\launchSettings.json" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.5" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Core\OfferSampleProject.Core.Dependency.Extensions\OfferSampleProject.Core.Dependency.Extensions.csproj" />
+		<ProjectReference Include="..\Core\OfferSampleProject.Core.Dependency\OfferSampleProject.Core.Dependency.csproj" />
+		<ProjectReference Include="..\Core\OfferSampleProject.Core.Infrastructure.Cache\OfferSampleProject.Core.Infrastructure.Cache.csproj" />
+		<ProjectReference Include="..\Core\OfferSampleProject.Core.Infrastructure.Mongo\OfferSampleProject.Core.Infrastructure.Mongo.csproj" />
+		<ProjectReference Include="..\Core\OfferSampleProject.Core.Logging\OfferSampleProject.Core.Logging.csproj" />
+		<ProjectReference Include="..\Core\OfferSampleProject.Core.Middlewares\OfferSampleProject.Core.Middlewares.csproj" />
+		<ProjectReference Include="..\Core\OfferSampleProject.Core.Security\OfferSampleProject.Core.Security.csproj" />
+		<ProjectReference Include="..\Domains\AuthenticationDomain\OfferSampleProject.Domain.Authentication.Application\OfferSampleProject.Domain.Authentication.Application.csproj" />
+		<ProjectReference Include="..\Domains\OfferDomain\OfferSampleProject.Domain.Offer.Application\OfferSampleProject.Domain.Offer.Application.csproj" />
+		<ProjectReference Include="..\Domains\OfferDomain\OfferSampleProject.Domain.Offer.Libraries\OfferSampleProject.Domain.Offer.Libraries.csproj" />
+		<ProjectReference Include="..\Domains\OfferTrigerDomain\OfferSampleProject.Domain.OfferTriger.Application\OfferSampleProject.Domain.OfferTriger.Application.csproj" />
+	</ItemGroup>
+
+</Project>

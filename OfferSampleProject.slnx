@@ -1,0 +1,40 @@
+<Solution>
+  <Folder Name="/Core/">
+    <Project Path="Core/OfferSampleProject.Core.Common.Extensions/OfferSampleProject.Core.Common.Extensions.csproj" />
+    <Project Path="Core/OfferSampleProject.Core.Common/OfferSampleProject.Core.Common.csproj" />
+    <Project Path="Core/OfferSampleProject.Core.Communication/OfferSampleProject.Core.Communication.csproj" />
+    <Project Path="Core/OfferSampleProject.Core.Dependency.Extensions/OfferSampleProject.Core.Dependency.Extensions.csproj" />
+    <Project Path="Core/OfferSampleProject.Core.Dependency/OfferSampleProject.Core.Dependency.csproj" />
+    <Project Path="Core/OfferSampleProject.Core.Infrastructure.Cache/OfferSampleProject.Core.Infrastructure.Cache.csproj" />
+    <Project Path="Core/OfferSampleProject.Core.Infrastructure.Mongo/OfferSampleProject.Core.Infrastructure.Mongo.csproj" />
+    <Project Path="Core/OfferSampleProject.Core.Logging/OfferSampleProject.Core.Logging.csproj" />
+    <Project Path="Core/OfferSampleProject.Core.Middlewares/OfferSampleProject.Core.Middlewares.csproj" />
+    <Project Path="Core/OfferSampleProject.Core.Scheduling/OfferSampleProject.Core.Scheduling.csproj" />
+    <Project Path="Core/OfferSampleProject.Core.Security/OfferSampleProject.Core.Security.csproj" />
+  </Folder>
+  <Folder Name="/Domains/" />
+  <Folder Name="/Domains/AuthenticationDomain/">
+    <Project Path="Domains/AuthenticationDomain/OfferSampleProject.Domain.Authentication.Application/OfferSampleProject.Domain.Authentication.Application.csproj" />
+  </Folder>
+  <Folder Name="/Domains/OfferDomain/">
+    <Project Path="Domains/OfferDomain/OfferSampleProject.Domain.Offer.Application/OfferSampleProject.Domain.Offer.Application.csproj" />
+    <Project Path="Domains/OfferDomain/OfferSampleProject.Domain.Offer.Libraries/OfferSampleProject.Domain.Offer.Libraries.csproj" />
+    <Project Path="Domains/OfferDomain/OfferSampleProject.Domain.Offer.Repositoires/OfferSampleProject.Domain.Offer.Repositories.csproj" />
+  </Folder>
+  <Folder Name="/Domains/OfferTrigerDomain/">
+    <Project Path="Domains/OfferTrigerDomain/OfferSampleProject.Domain.OfferTriger.Application/OfferSampleProject.Domain.OfferTriger.Application.csproj" />
+    <Project Path="Domains/OfferTrigerDomain/OfferSampleProject.Domain.OfferTriger.Libraries/OfferSampleProject.Domain.OfferTriger.Libraries.csproj" />
+    <Project Path="Domains/OfferTrigerDomain/OfferSampleProject.Domain.OfferTriger.Repositories/OfferSampleProject.Domain.OfferTriger.Repositories.csproj" />
+  </Folder>
+  <Folder Name="/Domains/UsersDomain/">
+    <Project Path="Domains/UsersDomain/OfferSampleProject.Domain.Users.Application/OfferSampleProject.Domain.Users.Application.csproj" />
+    <Project Path="Domains/UsersDomain/OfferSampleProject.Domain.Users.Libraries/OfferSampleProject.Domain.Users.Libraries.csproj" />
+    <Project Path="Domains/UsersDomain/OfferSampleProject.Domain.Users.Repositories/OfferSampleProject.Domain.Users.Repositories.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".dockerignore" />
+    <File Path="docker-compose.prod.yml" />
+    <File Path="docker-compose.yml" />
+  </Folder>
+  <Project Path="OfferSampleProject/OfferSampleProject.csproj" />
+</Solution>
